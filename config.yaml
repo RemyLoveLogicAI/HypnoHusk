@@ -1,0 +1,33 @@
+# Configuration for the application packaging and analysis script
+
+# --- General Settings ---
+# Source directory containing the applications
+app_source_dir: "rep_apps"
+
+# Directory where the final archive will be stored
+archive_destination_dir: "dist"
+
+# Filename for the final archive
+archive_filename: "rep_applications.tar.gz"
+
+
+# --- Analysis Settings ---
+analysis:
+  # List of files that are required to exist in each application directory.
+  required_files:
+    - "main.py"
+    - "config.json"
+    - "data/some_data.txt"
+    - "version.txt"
+
+  # Settings for version consistency check.
+  version_check:
+    # Path to the file containing the version string.
+    file: "version.txt"
+    # The expected version string. Applications with different versions will be flagged.
+    expected_version: "1.0"
+
+# --- Database Settings ---
+database:
+  # Filename for the SQLite database that stores metadata and analysis results.
+  file: "metadata.db"
